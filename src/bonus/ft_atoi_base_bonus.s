@@ -14,6 +14,7 @@ extern ft_strlen          ; función externa para calcular la longitud de cadena
 section .text
 
 ft_atoi_base:
+    push rbx
     cmp rdi, 0
     je error
     cmp rsi, 0
@@ -132,8 +133,12 @@ finish:
     neg rax                 ; si impar, negar resultado para devolver negativo
 
 ret:
+    pop rbx
     ret                     ; retornar resultado en rax
 
 error:
     xor rax, rax            ; en caso de error, devolver 0
+    pop rbx
     ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits

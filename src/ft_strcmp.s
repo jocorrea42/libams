@@ -3,8 +3,8 @@ section .text
 
 ft_strcmp:
     mov     al, [rdi]       ; cargar byte de s1
-    mov     bl, [rsi]       ; cargar byte de s2
-    cmp     al, bl          ; comparar bytes
+    mov     cl, [rsi]       ; cargar byte de s2
+    cmp     al, cl          ; comparar bytes
     jne     .diff           ; si son distintos, ir a diferencia
     cmp     al, 0           ; si llegamos al fin ('\0'), terminar
     je      .equal
@@ -12,12 +12,14 @@ ft_strcmp:
     inc     rsi
     jmp     ft_strcmp
 
-.diff:                      ; usamos al y bl (ambos bytes), devolver al - bl como entero con signo
+.diff:                      ; usamos al y cl (ambos bytes), devolver al - bl como entero con signo
     movzx   eax, al         ; convertir al a 32-bit sin signo
-    movzx   ebx, bl
-    sub     eax, ebx        ; eax = al - bl
+    movzx   ecx, cl
+    sub     eax, ecx        ; eax = al - bl
     ret
 
 .equal:
     xor     eax, eax        ; retorno 0
     ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits

@@ -5,12 +5,15 @@
 #include <unistd.h>
 /* ------------------ BONUS FUNCTIONS ------------------ */
 
-/* Linked list structure for bonus */
+/* Linked list structure for bonus (compartida con libasm.h) */
+#ifndef LIBASM_T_LIST
+# define LIBASM_T_LIST
 typedef struct s_list
 {
     void            *data;
     struct s_list   *next;
 }               t_list;
+#endif
 
 /* Bonus functions (ASM) */
 int     ft_atoi_base(const char *str, const char *base);

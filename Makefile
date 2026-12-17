@@ -1,5 +1,4 @@
 
-test: all
 
 NAME = libasm.a
 BONUS_NAME = libasm_bonus.a
@@ -19,7 +18,8 @@ CFLAGS = -Wall -Wextra -Werror $(INCLUDE)
 
 all: $(NAME)
 
-bonus: $(BONUS_NAME) $(NAME)
+bonus: $(OBJS) $(BONUS_OBJS)
+	ar rcs $(NAME) $(OBJS) $(BONUS_OBJS)
 
 $(NAME): $(OBJS)
 	ar rcs $@ $^
@@ -57,5 +57,5 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re test test_bonus
+.PHONY: all bonus clean fclean re
 

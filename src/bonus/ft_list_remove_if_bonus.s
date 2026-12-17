@@ -7,10 +7,11 @@ ft_list_remove_if:						; rdi = t_list **begin, rsi = *data_ref, rdx = int (*cmp
 			push	rbp					; save rbp (tmp)
 			push	rbx					; save rbx (previous)
 			push	r12					; save r12 (first)
-			mov		r12, [rdi]			; first = *begin
+			xor		r12, r12			; first = NULL
 			xor		rbx, rbx			; previous = NULL
 			cmp		rdi, 0				; begin == NULL
-			jz		return
+			jz		return_null
+			mov		r12, [rdi]			; first = *begin
 			cmp		rdx, 0
 			jz		return
 			cmp		rcx, 0
@@ -79,7 +80,9 @@ compare_end:
 			jmp		move_next
 return:
 			mov		[rdi], r12			; *begin = first
+return_null:
 			pop		r12					; restore rbx
 			pop		rbx					; restore rbx
 			pop		rbp					; restore rbp
 			ret
+section .note.GNU-stack noalloc noexec nowrite progbits

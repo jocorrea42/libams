@@ -1,50 +1,60 @@
-; void ft_list_sort(t_list **begin_list, int (*cmp)());
-; rdi = t_list **begin_list
-; rsi = int (*cmp)(void*, void*)
+; void ft_list_sort(t_list **begin_list, int (*cmp)(void *, void *));
+; rdi = t_list **begin_list, rsi = cmp
+; Ordena intercambiando los data (bubble sort, como la version original).
+; rbx = head y r12 = cmp: callee-saved, intactos tras las llamadas a cmp.
 global ft_list_sort
 
 section .text
 
 ft_list_sort:
-    push rbp
-    mov rbp, rsp
-    sub rsp, 1             ; espacio para swapped (1 byte)
-    mov r10, rsi           ; r10 = cmp function pointer
-    mov r11, [rdi]         ; r11 = *begin_list (head)
+    cmp rdi, 0
+    je .done
+    cmp rsi, 0
+    je .done
+    cmp qword [rdi], 0
+    je .done
+    push rbx
+    push r12
+    push r13                    ; 3 pushes: rsp % 16 == 0; push rcx/rdx lo mantiene
+    mov rbx, [rdi]              ; head
+    mov r12, rsi                ; cmp
 
 .loop_start:
-    mov byte [rbp - 1], 0  ; swapped = 0
-    mov rcx, r11           ; rcx = current node
+    xor r13d, r13d              ; swapped = 0
+    mov rcx, rbx                ; current
 
 .loop_inner:
     cmp rcx, 0
     je .check_swapped
-    mov rdx, [rcx + 8]     ; rdx = current->next
+    mov rdx, [rcx + 8]          ; next
     cmp rdx, 0
-    je .check_swapped      ; call cmp(current->data, next->data)
-    mov rdi, [rcx]         ; current->data
-    mov rsi, [rdx]         ; next->data y luego se guardar registros usados por llamada
+    je .check_swapped
+    mov rdi, [rcx]              ; current->data
+    mov rsi, [rdx]              ; next->data
     push rcx
     push rdx
-    push r10
-    call r10               ; cmp(rdi, rsi) y luego restaurar registros
-    pop r10
+    call r12                    ; cmp(data, next_data)
     pop rdx
     pop rcx
     cmp eax, 0
-    jle .no_swap            ;luego se hace el swap data
+    jle .no_swap
     mov r8, [rcx]
     mov r9, [rdx]
     mov [rcx], r9
     mov [rdx], r8
-    mov byte [rbp - 1], 1  ; swapped = 1
+    mov r13d, 1                 ; swapped = 1
 
 .no_swap:
     mov rcx, rdx
     jmp .loop_inner
 
 .check_swapped:
-    cmp byte [rbp - 1], 1
+    cmp r13d, 1
     je .loop_start
-    leave
+    pop r13
+    pop r12
+    pop rbx
+.done:
     ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits

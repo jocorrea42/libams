@@ -12,3 +12,5 @@ ft_strcpy:
     cmp     dl, 0           ; comparar byte con 0
     jne     .copy           ; si no es cero, continuar
     ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits

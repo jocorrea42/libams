@@ -7,6 +7,7 @@ extern ft_strcpy
 section .text
 ;ejemplo de direccion relativa para PIE lea rdi, [rel msg] ; Dirección relativa al IP → PIE-safe
 ft_strdup:
+    push    rbx
     mov     rbx, rdi             ; rbx = s
     call    ft_strlen            ; rax = len(s)
     inc     rax                  ; incluir '\0'
@@ -18,4 +19,7 @@ ft_strdup:
     mov     rdi, rax             ; rdi = malloc'd buffer
     call    ft_strcpy            ; copiar string
 .done:
+    pop     rbx
     ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits
